@@ -31,10 +31,9 @@ jobs:
 
       - name: Prepare debug signing
         run: |
-          mkdir -p "$HOME/.android"
-          rm -f "$HOME/.android/debug.keystore"
+          mkdir -p "$HOME/.config/.android"
           keytool -genkeypair \
-            -keystore "$HOME/.android/debug.keystore" \
+            -keystore "$HOME/.config/.android/debug.keystore" \
             -alias androiddebugkey \
             -storepass android \
             -keypass android \
@@ -42,7 +41,6 @@ jobs:
             -keysize 2048 \
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
-
       - name: Build APK
         run: gradle assembleDebug
 
