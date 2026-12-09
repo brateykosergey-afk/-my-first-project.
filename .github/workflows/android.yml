@@ -31,9 +31,10 @@ jobs:
 
       - name: Prepare debug signing
         run: |
-          mkdir -p "$HOME/.config/.android"
+          mkdir -p "$RUNNER_TEMP/android-home"
+          echo "ANDROID_USER_HOME=$RUNNER_TEMP/android-home" >> "$GITHUB_ENV"
           keytool -genkeypair \
-            -keystore "$HOME/.config/.android/debug.keystore" \
+            -keystore "$RUNNER_TEMP/android-home/debug.keystore" \
             -alias androiddebugkey \
             -storepass android \
             -keypass android \
